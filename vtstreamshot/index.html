@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTStreamShot - VTuber配信のスクリーンショット拡張機能</title>
+<meta name="description" content="VTStreamShot は、VTuberのライブ配信をホットキーで撮影し、ブラウザ内のアルバムで整理できる Chrome 拡張機能です。">
+<link rel="icon" href="images/icon128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="images/icon128.png" alt="" width="32" height="32">VTStreamShot</a>
+  <nav aria-label="ページ内">
+    <a href="#google-data">クラウド連携</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>推しの瞬間を、<br><em>Shift + S</em> で残す。</h1>
+  <p class="lead">VTStreamShot は、VTuberのライブ配信をホットキーで撮影し、配信ごとのアルバムに整理できる Chrome 拡張機能です。撮った画像はお使いのブラウザの中に保存されます。</p>
+  <p class="status">Chrome ウェブストアでの公開を準備しています。</p>
+  <div class="shot"><img src="images/01-album.png" width="1280" height="800" alt="配信ごとに撮影した画像が並ぶアルバム画面（サンプル画像）"></div>
+</div>
+
+<section><div class="wrap">
+  <h2>配信を見ながら、キーひとつで</h2>
+  <p class="sub">スクリーンショットは元の解像度のまま保存します。キーは設定で変えられます。</p>
+  <table class="keys">
+    <tr><th scope="row"><kbd>Shift</kbd> + <kbd>S</kbd></th><td>スクリーンショットを撮影</td></tr>
+    <tr><th scope="row"><kbd>Shift</kbd> + <kbd>D</kbd></th><td>連続撮影を開始 / 停止</td></tr>
+    <tr><th scope="row"><kbd>Shift</kbd> + <kbd>V</kbd></th><td>押している間、アニメーションGIFを撮影</td></tr>
+  </table>
+  <p class="sub" style="margin:22px 0 0">対応サイト: YouTube、Twitch、ニコニコ動画・生放送、SPWN、Streaming+、Z-aN、ホロライブFC、ときのそらFC</p>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <h2>選んで、そのままXへ</h2>
+    <p class="sub" style="margin:0">画像を最大4枚まで選ぶと、配信タイトルやURLの入った投稿画面を開けます。投稿を確定するのは、いつもあなた自身です。まとめてZIPで保存することもできます。</p>
+  </div>
+  <div class="shot"><img src="images/02-select-and-post.png" width="1280" height="800" loading="lazy" alt="4枚の画像を選び、投稿文を作成している画面（サンプル画像）"></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <h2>アルバムを推しの色に</h2>
+    <p class="sub">ボタンや強調表示の色を、推しのカラーに変えられます。このページでも試せます。</p>
+    <fieldset class="colors" id="colors"><legend>推しカラー</legend></fieldset>
+  </div>
+  <div class="shot"><img src="images/05-theme.png" width="1280" height="800" loading="lazy" alt="テーマと推しカラーの設定画面"></div>
+</div></section>
+
+<section id="google-data"><div class="wrap">
+  <h2>Google Drive / OneDrive との連携</h2>
+  <p class="sub">複数のPCで同じアルバムを使いたい人のための、任意の機能です。初期状態ではオフで、設定から自分で接続したときだけ動きます。</p>
+  <dl class="facts">
+    <div><dt>接続をお願いする理由</dt><dd>撮影した画像とアルバムの情報を、あなた自身の Google Drive または OneDrive に保存し、あなたの他のPCと共有するためです。</dd></div>
+    <div><dt>Google Drive で使う権限</dt><dd>VTStreamShot が作成したファイルだけを扱える権限（<code>drive.file</code>）です。Drive にあるほかのファイルは読み書きできません。</dd></div>
+    <div><dt>OneDrive で使う権限</dt><dd>Microsoft の仕様上、ファイルの読み書き（<code>Files.ReadWrite</code>）の許可を求めますが、扱うのは VTStreamShot 用に作ったフォルダの中だけです。</dd></div>
+    <div><dt>開発者に届く情報</dt><dd>ありません。開発者のサーバーはなく、画像もアルバムの情報も開発者には送信されません。広告や利用状況の解析も行いません。</dd></div>
+    <div><dt>やめたいとき</dt><dd>設定の「接続解除」でいつでも止められます。クラウドに保存した画像は、ご自身のフォルダから削除できます。</dd></div>
+  </dl>
+  <p style="margin:26px 0 0">詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</div></section>
+
+<section lang="en"><div class="wrap">
+  <h2>About VTStreamShot</h2>
+  <p class="sub">VTStreamShot is a Chrome extension that captures screenshots and short GIFs from VTuber live streams with keyboard shortcuts, and organizes them in an album stored in your browser.</p>
+  <p class="sub" style="margin:0">Connecting Google Drive or OneDrive is optional. If you connect one, VTStreamShot saves your images and album data to your own account so that you can share the album across your own PCs. On Google Drive it uses the <code>drive.file</code> scope, which covers only files created by the extension. Nothing is sent to the developer. See the <a href="privacy.html">Privacy Policy</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="privacy.html">プライバシーポリシー / Privacy Policy</a></p>
+  <p>お問い合わせ: <a href="mailto:vtstreamshot-support@googlegroups.com">vtstreamshot-support@googlegroups.com</a> ／ X <a href="https://x.com/fly_penpen">@fly_penpen</a></p>
+  <p>VTStreamShot は個人が開発しているもので、各配信サイト・Google・Microsoft・X の公式ツールではありません。</p>
+</div></footer>
+
+<script>
+// 推しカラーの見本。選んだ色はこのページの表示だけに使い、保存も送信もしない
+const colors = ['#f56ab0', '#ff5c7c', '#ff8a5c', '#ffd45c', '#a0e060', '#5ce1a0', '#5cd0ff', '#7cc6ff', '#8b7cff', '#c58cff', '#ff6ec7', '#e7e7ee'];
+const box = document.getElementById('colors');
+colors.forEach((color, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.style.setProperty('--c', color);
+  b.setAttribute('aria-label', `推しカラー ${i + 1}（${color}）`);
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.addEventListener('click', () => {
+    document.documentElement.style.setProperty('--oshi', color);
+    box.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  });
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTStreamShot プライバシーポリシー / Privacy Policy</title>
+<link rel="icon" href="images/icon128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="images/icon128.png" alt="" width="32" height="32">VTStreamShot</a>
+</header>
+<main class="wrap doc">
+<h1>VTStreamShot プライバシーポリシー</h1>
+<p>最終更新日: 2026-12-27</p>
+<p>VTStreamShot（以下「本拡張機能」）は、VTuber ライブ配信などの動画フレームをスクリーンショット・GIF としてブラウザ内に保存するための拡張機能です。本ポリシーは、本拡張機能が扱う情報とその取り扱いを説明します。</p>
+<h2>1. 要点</h2>
+<ul>
+<li>開発者は、本拡張機能を通じてユーザーの情報を<strong>収集しません</strong>。開発者が運営するサーバーはなく、利用状況の解析（アナリティクス）・広告・トラッキングも行いません。</li>
+<li>撮影した画像やアルバムのデータは、<strong>お使いのブラウザの中</strong>に保存されます。</li>
+<li>以下の「3. 外部サービスとの通信」に挙げる場合に限り、ユーザーが<strong>ご自身で選んだ</strong>サービスとの間で通信します。これらの通信先は開発者ではありません。</li>
+<li>ユーザーの情報を第三者へ販売・提供することはありません。</li>
+</ul>
+<h2>2. ブラウザ内に保存する情報</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>情報</th>
+<th>内容</th>
+<th>保存場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スクリーンショット・GIF</td>
+<td>撮影した画像データ（原寸・サムネイル）</td>
+<td>ブラウザの IndexedDB</td>
+</tr>
+<tr>
+<td>撮影メタデータ</td>
+<td>動画のタイトル・チャンネル名・動画 URL・撮影日時</td>
+<td>ブラウザの IndexedDB</td>
+</tr>
+<tr>
+<td>設定</td>
+<td>ホットキー、テーマ、X 投稿のテンプレートなど</td>
+<td><code>chrome.storage.local</code></td>
+</tr>
+<tr>
+<td>クラウド連携の認証情報</td>
+<td>クラウド同期を有効にした場合の OAuth トークン</td>
+<td><code>chrome.storage.local</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>これらはお使いのブラウザプロファイル内に保存され、拡張機能が独自に暗号化することはありません。アンインストールまたはアルバムからの削除で消去できます（「6. データの削除」参照）。</p>
+<h2>3. 外部サービスとの通信</h2>
+<h3>3.1 配信ページの情報取得</h3>
+<p>撮影時に、動画のタイトル・チャンネル名・サムネイル画像を取得するため、配信プラットフォーム（YouTube、Twitch、niconico など、対応サイト）に対して通常のページ閲覧と同等のリクエストを送ります。取得した情報は 2. のとおりブラウザ内に保存され、開発者には送信されません。</p>
+<h3>3.2 クラウド同期（任意・初期状態は無効）</h3>
+<p>ユーザーが設定で有効にした場合のみ、ユーザー自身の <strong>Google Drive</strong> または <strong>OneDrive</strong> へ次のデータを送信します。</p>
+<ul>
+<li>スクリーンショット・GIF の画像ファイル</li>
+<li>アルバムの共有に使う情報（2. の撮影メタデータ、サムネイル、画像の追加・削除の記録、PCの名前）。同じ保存先につないだユーザー自身の他のPCと、アルバムを共有するために使います</li>
+<li>アプリ設定（<code>settings.json</code>: 初期状態で含まれます。設定で対象から外せます）</li>
+</ul>
+<p>送信先はユーザー自身のアカウントの専用フォルダであり、開発者はアクセスできません。
+Google Drive は <code>drive.file</code> スコープ（本拡張機能が作成したファイルのみにアクセスできる範囲）を使用し、ユーザーの他のファイルには触れません。OneDrive では Microsoft の仕様上、権限として OneDrive の読み書き（<code>Files.ReadWrite</code>）を要求しますが、本拡張機能が読み書きするのは、クラウド同期用に作成した専用フォルダ内のファイルのみです。</p>
+<p>本拡張機能による Google API から取得した情報の利用は、Limited Use 要件を含む
+<a href="https://developers.google.com/terms/api-services-user-data-policy" rel="nofollow">Google API サービスのユーザーデータに関するポリシー</a>に準拠します。取得した情報は、クラウド同期機能の提供の目的以外には使用せず、第三者への提供や広告目的での利用は行いません。</p>
+<h3>3.3 設定の同期（初期状態は有効）</h3>
+<p>設定の同期が有効な場合、<strong>好みの設定</strong>（テーマ・撮影・GIF・アルバム・X 投稿の各設定）が、ブラウザの同期機能（<code>chrome.storage.sync</code>、ユーザーの Google アカウントを通じた Chrome の同期）で他のパソコンと共有されます。スクリーンショット、撮影メタデータ、クラウド連携の認証情報・設定は含まれません。同期は設定画面でオフにできます。</p>
+<h3>3.4 X（Twitter）への投稿</h3>
+<p>アルバムの「𝕏 投稿」を操作したときのみ、選択した画像（最大 4 枚）と、動画タイトル・チャンネル名・URL などを
+X の投稿画面に自動入力します。<strong>投稿を確定するのはユーザー自身</strong>であり、投稿後の情報の取り扱いは
+X の規約・プライバシーポリシーに従います。</p>
+<h2>4. 収集しない情報</h2>
+<p>本拡張機能は、氏名・メールアドレス・位置情報・パスワードなどを収集しません。ブラウザの閲覧履歴全体を読み取ることもありません。対応サイト以外のページの内容も読み取りません。</p>
+<p>保存するのは、ユーザーが撮影した動画の情報（2. のとおり、配信サイト・動画ID・タイトル・チャンネル名・撮影日時。動画のURLはこれらから組み立てます）のみです。これらはブラウザ内に保存され、開発者には送信されません。ユーザーがクラウド同期を有効にした場合のみ、ユーザー自身のクラウドへ送られます（3.2）。</p>
+<h2>5. セキュリティ</h2>
+<p>外部サービスとの通信は HTTPS で行います。クラウド連携の認証トークンはブラウザ内にのみ保存され、クラウド連携を解除すると削除されます。</p>
+<h2>6. データの削除</h2>
+<ul>
+<li>
+<strong>個別のスクリーンショット</strong>: アルバムから削除できます。削除した画像はゴミ箱に 30 日間残り、その後ブラウザ内から完全に消えます（ゴミ箱からすぐに消すこともできます）。クラウド連携中は、既定でクラウド上の画像も
+Google Drive / OneDrive のごみ箱へ移します（設定でオフにできます。保存先のフォルダを変えたことがある画像など、残る場合があります）。</li>
+<li>
+<strong>すべてのブラウザ内データ</strong>: 拡張機能をアンインストールすると、ブラウザ内の保存データが削除されます。</li>
+<li>
+<strong>クラウド上のデータ</strong>: 設定でクラウド連携を解除したうえで、Google Drive / OneDrive 上の専用フォルダをご自身で削除してください。アクセス権限は、
+<a href="https://myaccount.google.com/permissions" rel="nofollow">Google アカウントのアクセス管理</a>・
+<a href="https://account.live.com/consent/Manage" rel="nofollow">Microsoft アカウントのアプリとサービス</a>からも取り消せます。</li>
+<li>
+<strong>同期された設定</strong>: Chrome の同期データの管理画面から削除できます。</li>
+</ul>
+<h2>7. ポリシーの変更</h2>
+<p>本ポリシーを変更する場合は、本ページを更新し、最終更新日を改めます。</p>
+<h2>8. お問い合わせ</h2>
+<ul>
+<li>メール: <a href="mailto:vtstreamshot-support@googlegroups.com">vtstreamshot-support@googlegroups.com</a>
+</li>
+<li>X: <a href="https://x.com/fly_penpen" rel="nofollow">@fly_penpen</a>
+</li>
+</ul>
+<hr>
+<div lang="en">
+<h1>VTStreamShot Privacy Policy (English summary)</h1>
+<p>Last updated: 2026-12-27</p>
+<ul>
+<li>
+<strong>No data collection by the developer.</strong> VTStreamShot has no developer-operated server, analytics, ads or tracking.
+Captured screenshots/GIFs, their metadata (video title, channel name, URL, capture time) and settings are stored
+locally in your browser (IndexedDB / <code>chrome.storage.local</code>). They are not encrypted by the extension.</li>
+<li>
+<strong>Optional cloud sync (off by default).</strong> If you enable it, images, the data used to share your album across your own
+PCs (capture metadata, thumbnails, add/delete records, PC names) and app settings (<code>settings.json</code>, included by
+default; you can exclude it in the settings page) are uploaded to <em>your own</em> Google Drive (<code>drive.file</code> scope: only
+files created by this extension) or OneDrive. The developer cannot access them. Use of information received from Google APIs adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy" rel="nofollow">Google API Services User Data Policy</a>,
+including the Limited Use requirements. Data is used only to provide the cloud sync feature and is never sold or shared.</li>
+<li>
+<strong>Settings sync (on by default).</strong> Preference settings (theme, capture, GIF, album, X-post template) sync across your
+devices through Chrome Sync (<code>chrome.storage.sync</code>). Screenshots, metadata and cloud credentials are never included.
+It can be turned off in the settings page.</li>
+<li>
+<strong>Posting to X.</strong> Only when you click the post button, selected images and video info are pre-filled into X's
+compose form. You decide whether to post; X's own policy applies afterwards.</li>
+<li>
+<strong>Requests to streaming sites.</strong> To read a video's title, channel name and thumbnail, the extension makes ordinary
+requests to the streaming site you are watching. Nothing is sent to the developer.</li>
+<li>
+<strong>Deletion.</strong> Items deleted from the album stay in the extension's trash for 30 days (you can remove them sooner) and
+are then erased from the browser. While cloud sync is connected, the cloud copies are also moved to the Google Drive /
+OneDrive trash by default (you can turn this off; some images, such as those synced before you changed the cloud
+folder, may remain). Uninstalling the extension removes local data. To remove all cloud data, disconnect the cloud
+service and delete the extension's folder in your own Drive/OneDrive.</li>
+<li>
+<strong>Contact.</strong> Email: <a href="mailto:vtstreamshot-support@googlegroups.com">vtstreamshot-support@googlegroups.com</a> / X: <a href="https://x.com/fly_penpen" rel="nofollow">@fly_penpen</a>
+</li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap"><p><a href="./">VTStreamShot のページへ戻る</a></p></div></footer>
+</body>
+</html>
